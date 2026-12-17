@@ -24,28 +24,24 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.DynamicContainer.dynamicContainer;
 import static org.junit.jupiter.api.DynamicTest.dynamicTest;
 
-public class PetStoreTest
-{
+public class PetStoreTest {
     private static PetStore petStore;
 
     @BeforeEach
-    public void loadThePetStoreInventory()
-    {
+    public void loadThePetStoreInventory() {
         petStore = new PetStore();
         petStore.init();
     }
 
     @Test
     @DisplayName("Inventory Count Test")
-    public void validateInventory()
-    {
-        assertEquals(5, petStore.getPetsForSale().size(),"Inventory counts are off!");
+    public void validateInventory() {
+        assertEquals(5, petStore.getPetsForSale().size(), "Inventory counts are off!");
     }
 
     @Test
     @DisplayName("Print Inventory Test")
-    public void printInventoryTest()
-    {
+    public void printInventoryTest() {
         petStore.printInventory();
     }
 
@@ -71,8 +67,9 @@ public class PetStoreTest
 
         // Validation
         String expectedMessage = "Duplicate Dog record store id [1]";
-        Exception exception = assertThrows(DuplicatePetStoreRecordException.class, () ->{
-            petStore.soldPetItem(poodle);});
+        Exception exception = assertThrows(DuplicatePetStoreRecordException.class, () -> {
+            petStore.soldPetItem(poodle);
+        });
         assertEquals(expectedMessage, exception.getMessage(), "DuplicateRecordExceptionTest was NOT encountered!");
 
     }
@@ -83,7 +80,7 @@ public class PetStoreTest
         int inventorySize = petStore.getPetsForSale().size() - 1;
 
         Cat sphynx = new Cat(AnimalType.DOMESTIC, Skin.UNKNOWN, Gender.FEMALE, Breed.SPHYNX,
-                new BigDecimal("100.00"),2);
+                new BigDecimal("100.00"), 2);
         Cat removedItem = (Cat) petStore.soldPetItem(sphynx);
 
         // Validation
@@ -93,9 +90,10 @@ public class PetStoreTest
 
     /**
      * Limitations to test factory as it does not instantiate before all
+     *
      * @return list of {@link DynamicNode} that contains the test results
      * @throws DuplicatePetStoreRecordException if duplicate pet record is found
-     * @throws PetNotFoundSaleException if pet is not found
+     * @throws PetNotFoundSaleException         if pet is not found
      */
     @TestFactory
     @DisplayName("Sale of Sphynx Remove Item Test2")
@@ -103,7 +101,7 @@ public class PetStoreTest
         int inventorySize = petStore.getPetsForSale().size() - 1;
 
         Cat sphynx = new Cat(AnimalType.DOMESTIC, Skin.UNKNOWN, Gender.FEMALE, Breed.SPHYNX,
-                new BigDecimal("100.00"),2);
+                new BigDecimal("100.00"), 2);
         Cat removedItem = (Cat) petStore.soldPetItem(sphynx);
 
         // Validation
@@ -113,7 +111,7 @@ public class PetStoreTest
                         petStore.getPetsForSale().size())),
                 dynamicTest("The cat objects match ", () -> assertEquals(sphynx.toString(),
                         removedItem.toString()))
-                );
+        );
         nodes.add(dynamicContainer("Cat Item 2 Test", dynamicTests));//dynamicNode("", dynamicContainers);
 
         return nodes.stream();
@@ -121,13 +119,37 @@ public class PetStoreTest
 
     /**
      * Example of parameterized test
+     *
      * @param number to be tested
      */
     @ParameterizedTest
-    @ValueSource(ints = {2, 4, 6, -10, 128, Integer.MIN_VALUE}) // six numbers
-    void isNumberEven(int number)
-    {
+    @ValueSource(ints = {2, 4, 6, -10, 128, Integer.MIN_VALUE})
+    // six numbers
+    void isNumberEven(int number) {
         assertTrue(Numbers.isEven(number));
     }
 
+
+    /**
+     * This is the start of my code
+     */
+
+    @Test
+    @DisplayName("Pet Without Store ID Test")
+    public void petWithoutStoreIdTest() {
+        Dog dog = new Dog(
+                AnimalType.DOMESTIC,
+                Skin.FUR,
+                Gender.MALE,
+                Breed.POODLE
+        );
+        Exception exception = assertThrows(
+                PetNotFoundSaleException.class,
+                () -> petStore.soldPetItem(dog)
+        );
+        assertEquals(
+                "The Pet is not part of the pet store!!",
+                exception.getMessage()
+        );
+    }
 }
