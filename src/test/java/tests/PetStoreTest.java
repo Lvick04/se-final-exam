@@ -173,4 +173,25 @@ public class PetStoreTest {
                 exception.getMessage()
         );
     }
+    @Test
+    @DisplayName("Duplicate Cat Record Test")
+    public void duplicateCatRecordTest() {
+        Cat cat = new Cat(
+                AnimalType.DOMESTIC,
+                Skin.HAIR,
+                Gender.MALE,
+                Breed.BURMESE,
+                new BigDecimal("65.00"),
+                1
+        );
+        petStore.addPetInventoryItem(cat);
+        Exception exception = assertThrows(
+                DuplicatePetStoreRecordException.class,
+                () -> petStore.soldPetItem(cat)
+        );
+        assertEquals(
+                "Duplicate Cat record store id [1]",
+                exception.getMessage()
+        );
+    }
 }
