@@ -152,4 +152,25 @@ public class PetStoreTest {
                 exception.getMessage()
         );
     }
+    @Test
+    @DisplayName("Dog Not Found Test")
+    public void dogNotFoundTest() {
+
+        Dog missingDog = new Dog(
+                AnimalType.DOMESTIC,
+                Skin.FUR,
+                Gender.MALE,
+                Breed.POODLE,
+                new BigDecimal("500.00"),
+                99
+        );
+        Exception exception = assertThrows(
+                DuplicatePetStoreRecordException.class,
+                () -> petStore.soldPetItem(missingDog)
+        );
+        assertEquals(
+                "Duplicate Dog record store id [99]",
+                exception.getMessage()
+        );
+    }
 }
